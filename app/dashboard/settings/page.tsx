@@ -10,8 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { ChangePasswordForm } from "@/components/settings/change-password-form";
 
 export const metadata: Metadata = { title: "Settings · Activity Tracker" };
 
@@ -50,13 +49,10 @@ export default async function SettingsPage() {
               </Badge>
             </div>
           </div>
-          <div className="pt-2">
-            <Button asChild variant="outline">
-              <Link href="/forgot-password">Change password</Link>
-            </Button>
-          </div>
         </CardContent>
       </Card>
+
+      <ChangePasswordForm />
     </div>
   );
 }

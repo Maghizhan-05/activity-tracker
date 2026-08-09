@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentProfile } from "@/services/profile-service";
 import { getAssignedResources } from "@/services/resource-service";
@@ -12,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { ChangePasswordForm } from "@/components/settings/change-password-form";
 
 export const metadata: Metadata = { title: "Settings · Activity Tracker" };
 
@@ -58,13 +57,10 @@ export default async function AdminSettingsPage() {
             </Label>
             <p className="text-sm font-medium">{resources.length}</p>
           </div>
-          <div className="pt-2">
-            <Button asChild variant="outline">
-              <Link href="/forgot-password">Change password</Link>
-            </Button>
-          </div>
         </CardContent>
       </Card>
+
+      <ChangePasswordForm />
     </div>
   );
 }
